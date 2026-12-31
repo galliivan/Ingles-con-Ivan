@@ -1,0 +1,294 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width, initial-scale=1,interactive-widget=resizes-visual"
+/><title>Aprende inglés con Iván</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="theme-color" content="#20488d" />
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #f9f7ef;
+    color: #193f36;
+    font: 17px/1.55 system-ui;
+  }
+  header,
+  nav,
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  header {
+    padding: 18px 6%;
+    border-bottom: 1px solid #d7dacd;
+    justify-content: space-between;
+  }
+  b {
+    font: italic bold 36px Georgia;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+    padding: 11px 15px;
+    border: 1px solid #bbc8bb;
+    border-radius: 12px;
+    background: transparent;
+  }
+  button {
+    cursor: pointer;
+    font-size: 15px;
+    min-height: 46px;
+  }
+  button:hover,
+  .on {
+    background: #dce8d6;
+  }
+  nav button {
+    border: none;
+  }
+  main {
+    max-width: 840px;
+    margin: 6vh auto;
+    padding: 0 20px;
+  }
+  article {
+    padding: clamp(22px, 5vw, 54px);
+    background: white;
+    border: 1px solid #dfe1d6;
+    border-radius: 24px;
+    margin: 20px 0;
+  }
+  h1,
+  h2 {
+    font: normal clamp(34px, 6vw, 58px)/1.08 Georgia;
+    margin: 18px 0;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  small {
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+  p {
+    max-width: 55ch;
+  }
+  .go {
+    background: #174c3e;
+    color: white;
+    padding: 14px 27px;
+  }
+  .go:hover {
+    background: #286553;
+  }
+  .hero {
+    background: #e0ebdc;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero:after {
+    content: "”";
+    font: 440px/0.95 Georgia;
+    color: #bfd5b9;
+    position: absolute;
+    right: 0;
+    top: 0;
+    pointer-events: none;
+  }
+  .hero > * {
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    max-width: 10em;
+  }
+  .line {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 20px 4px;
+    border: 0;
+    border-bottom: 1px solid #ced6ca;
+    border-radius: 0;
+  }
+  input,
+  textarea {
+    width: 100%;
+    margin: 14px 0;
+    background: white;
+  }
+  textarea {
+    height: 155px;
+    font-size: 14px;
+  }
+  aside {
+    background: #f8efda;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 14px 0;
+  }
+  summary {
+    cursor: pointer;
+    padding: 12px 0;
+  }
+  button:focus-visible {
+    outline: 3px solid #ab5426;
+  }
+  @media (max-width: 650px) {
+    nav {
+      order: 3;
+      width: 100%;
+      justify-content: space-around;
+      gap: 0;
+    }
+    nav button {
+      padding: 8px;
+    }
+    main {
+      margin: 22px auto;
+    }
+    .hero:after {
+      font-size: 200px;
+      opacity: 0.5;
+    }
+  }
+
+  .wrong aside[role="status"] {
+    background: #f6f7f3;
+  }
+  aside[role="status"] strong {
+    color: #087044;
+    font-weight: 750;
+  }
+  .response {
+    padding: 10px 12px;
+    border: 1px solid #bbc8bb;
+    border-radius: 12px;
+    margin: 6px 0 12px;
+    overflow-wrap: anywhere;
+  }
+  .response span {
+    color: #b3262e;
+  }
+  .right aside[role="status"] {
+    background: #e4f4e8;
+  }
+  @media (max-width: 760px), (max-height: 510px) {
+    .study header {
+      display: none;
+    }
+    .study main {
+      margin: 0 auto;
+      padding: 4px 14px;
+      height: var(--room, 100dvh);
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+      scroll-padding: 8px;
+    }
+    .study .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .study .top button {
+      padding: 6px;
+      border: 0;
+      min-height: 40px;
+    }
+    .study article {
+      margin: 4px 0;
+      padding: 12px;
+      border-radius: 16px;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .study h2 {
+      font-size: clamp(20px, 6.2vw, 26px);
+      margin: 6px 0 12px;
+      line-height: 1.14;
+      overflow-wrap: anywhere;
+      overflow: auto;
+      min-height: 2.3em;
+    }
+    .study input {
+      padding: 9px;
+      margin: 5px 0 10px;
+    }
+    .study label {
+      font-size: 15px;
+    }
+    .study .row {
+      gap: 5px;
+    }
+    .study .row button {
+      flex: auto;
+      padding: 8px 4px;
+      font-size: 14px;
+    }
+    .study summary {
+      padding: 6px;
+    }
+    .study aside {
+      margin: 6px 0;
+      padding: 8px;
+      overflow: auto;
+      min-height: 54px;
+    }
+    .study article > *:not(h2, aside) {
+      flex-shrink: 0;
+    }
+    .study article {
+      flex-shrink: 0;
+    }
+    .study.typing article {
+      flex-shrink: 1;
+      min-height: min-content;
+    }
+    .study.typing h2 {
+      max-height: max(3.5em, calc(var(--room, 100dvh) - 305px));
+    }
+    .study.typing aside {
+      max-height: 76px;
+    }
+    .study main > button {
+      display: none;
+    }
+  }
+  @media (min-width: 761px) and (min-height: 511px) {
+    .top button {
+      display: none;
+    }
+  }</style
+><link rel="stylesheet" href="retro.css" />
+<header></header>
+<main></main>
+<footer></footer>
+<dialog></dialog>
+<script src="catalog.js"></script>
+<script src="course.js"></script>
+<script src="domain.js"></script>
+<script src="activities.js"></script>
+<script src="practice.js"></script>
+<script src="protocol.js"></script>
+<script src="exchange.js"></script>
+<script src="memory.js"></script>
+<script src="review-bank.js"></script>
+<script src="evidence.js"></script>
+<script src="recall.js"></script>
+<script src="planner.js"></script>
+<script src="install.js"></script>
+<script src="storage.js"></script>
+<script src="history.js"></script>
+<script src="app.js"></script>
