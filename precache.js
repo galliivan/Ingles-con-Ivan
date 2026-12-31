@@ -1,4 +1,4 @@
-const version = "1e71d0777d2fed64b33465a6d16e700c1b76e57c04fb75d06ade75d002b276bc";
+const version = "3bce31887d3f903ac044a1ce376da43e300ce5bf0fbddda3a4153a2f4973310c";
 const files = [
   [
     "activities.js",
@@ -38,11 +38,11 @@ const files = [
   ],
   [
     "icon-192.png",
-    "sha256-sxS3h5vMfpxy/eQ2xkBYNctzQUIM8SiRsIAgj3ilv0g="
+    "sha256-5xUayDBkhB7/d5R/JB5Zc7z+abn9FzD6rZpGz/0fqZY="
   ],
   [
     "icon-512.png",
-    "sha256-1EJ+Sh3ARl4cEE398MZZn4Acnrfz0xsfDZXjnPWxuFE="
+    "sha256-6AQKh8Jte/klRfvfLVn6LjPxePuYi8lOTMjQ4VAaPf0="
   ],
   [
     "index.html",
