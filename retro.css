@@ -5,54 +5,20 @@ body {
   font-family: "Trebuchet MS", system-ui, sans-serif;
   font-weight: 600;
 }
-body:before,
-body:after {
+body::before {
   content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0 0 auto;
   height: 100vh;
   height: var(--scene, 100lvh);
   pointer-events: none;
   z-index: -1;
+  background: #47b7f5 url("fondo-horizontal.webp") center / cover no-repeat;
 }
-body:before {
-  background:
-    radial-gradient(
-      circle at 86% 23%,
-      #fff9a0 0 4vw,
-      #ffcf36 4.1vw 5vw,
-      transparent 5.1vw
-    ),
-    radial-gradient(ellipse 12vw 3vw at 11% 32%, white 99%, transparent),
-    radial-gradient(circle at 10% 30%, white 5vw, transparent 5.1vw),
-    radial-gradient(ellipse 15vw 4vw at 90% 47%, white 99%, transparent),
-    radial-gradient(circle at 94% 45%, white 7vw, transparent 7.1vw),
-    linear-gradient(#47b7f5, #aeedff 62%, #d7f8ff);
-}
-body:after {
-  background:
-    radial-gradient(
-      ellipse 82% 29% at 75% 108%,
-      #66b52c 65%,
-      #92d642 99%,
-      #488d29 100%,
-      transparent 101%
-    ),
-    radial-gradient(
-      ellipse 85% 40% at 4% 108%,
-      #81c333 60%,
-      #b8e84a 99%,
-      #6aae30 100%,
-      transparent 101%
-    ),
-    radial-gradient(
-      ellipse 85% 40% at 98% 100%,
-      #5bbd68 60%,
-      #a1df62 99%,
-      transparent
-    );
+@media (orientation: portrait) {
+  body::before {
+    background-image: url("fondo-vertical.webp");
+  }
 }
 header {
   background: linear-gradient(#3687da, #1954aa);
