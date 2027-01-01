@@ -1,4 +1,4 @@
-const version = "b5328f2a98c1e6ae9f483d43202d40746cdfdd170b83593a1b36b4f3151b0dd9";
+const version = "94d9e692d9ed83a588193ba82f1acf4bd58991b72f578626170c822f6c3814fe";
 const files = [
   [
     "activities.js",
@@ -118,7 +118,7 @@ const files = [
   ],
   [
     "retro.css",
-    "sha256-PXgHbcy+uEl4LMXEIephzTe7U5XJTcku0lqSaYooypQ="
+    "sha256-tReXvhjzIBwI7jK0c2oTPA13wpK+f8ermWGci+cax98="
   ],
   [
     "review-bank.js",
