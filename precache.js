@@ -1,4 +1,4 @@
-const version = "bccd0fb09e77da8a1a13342a7c464d7354609f1a1f6294f453cdb85b26e49840";
+const version = "e9be72c1d695798e1d024d25bd6d087b9e8ff7248afe91e420b87e57c50af6a3";
 const files = [
   [
     "activities.js",
@@ -6,7 +6,7 @@ const files = [
   ],
   [
     "app.js",
-    "sha256-+zEm3a+ynbhwuuQkIk4Ek11HHnV6jysosI+joYB9Ftg="
+    "sha256-s4akKry4Xk2PUwNENyIzjxZRs/yd3y8PVs/CYoYi89c="
   ],
   [
     "catalog.js",
@@ -85,8 +85,40 @@ const files = [
     "sha256-KSYSscxzWZ3FQHsol+9v8YvyseE3lzPbNp6NjHPCVYU="
   ],
   [
+    "retro-acierto.png",
+    "sha256-9WKKr9gjaeL1JgmP31Sk+7Cp6w8FGGDGt/Kv7HzUD7k="
+  ],
+  [
+    "retro-amarillo.png",
+    "sha256-bmehdcdegwgM7IA7e0psk92tIe9krGMEg4y6GemjP/c="
+  ],
+  [
+    "retro-libro.png",
+    "sha256-bBqL3NNwhfoiaFENlLZIrr7Nny8MNCHi8uLp/182CeQ="
+  ],
+  [
+    "retro-papel.png",
+    "sha256-AG/mZm9v4UqtwVvsuV2BZCtdJGwGtlLYWU0sfJCWv4I="
+  ],
+  [
+    "retro-pista.png",
+    "sha256-tWHTd6R3Fmwn9qK1F1gasqPCZl9U15oNWP2ZYz93Wmw="
+  ],
+  [
+    "retro-placa.png",
+    "sha256-mtNR4U3jjhUTOZtSJnvpbKAD6Jjw1ekEZ9DDFPCljOc="
+  ],
+  [
+    "retro-verde.png",
+    "sha256-m2GvXp/6eN00YNZLTV3NR8y6ItJne61rq9HXHCfDqic="
+  ],
+  [
+    "retro-volver.png",
+    "sha256-HaZk4XL/gO6KKoy8YbzwzjadQ6F4OJ1Iov82UCQnST0="
+  ],
+  [
     "retro.css",
-    "sha256-9ABkfvwOeZR8no1SuYKBYxvs5lUQ7FugqffDzsTJ74k="
+    "sha256-fa1aWSJjuibv6Dnak+6uNOS88ZQBeHQZWqZBqu0akDw="
   ],
   [
     "review-bank.js",

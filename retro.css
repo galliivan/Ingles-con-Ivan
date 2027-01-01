@@ -571,8 +571,147 @@ header {
     font-size: 16px;
   }
 }
-@media (forced-colors: active) {
-  :focus-visible, button:focus-visible {
-    outline-color: Highlight;
+/* The slices are pixels in the original PNGs; their painted widths are CSS pixels. */
+header {
+  background: #69d3df;
+  border-image: url("retro-placa.png") 38 fill / 7px;
+}
+header b {
+  color: #101f59;
+}
+article, .hero {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 4px solid transparent;
+  border-image: url("retro-papel.png") 68 82 fill /
+    clamp(14px, 1.7vw, 20px) clamp(17px, 2vw, 24px);
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Soften the grain under the writing, leaving the rolled edges visible. */
+article::before {
+  content: "";
+  position: absolute;
+  inset: 8px 10px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 4px;
+  background: #fff6d9b8;
+  box-shadow: 0 0 4px 3px #fff6d985;
+}
+main > details {
+  background: #fff8e3;
+  border: 2px solid #395970;
+  border-radius: 10px;
+  box-shadow: 0 2px #15375055;
+}
+button, nav button, button.line, .study .top button {
+  background: transparent;
+  border: 2px solid transparent;
+  border-image: var(--button-art, url("retro-amarillo.png")) 38 fill / 7px;
+  border-radius: 0;
+  box-shadow: none;
+  color: #142847;
+}
+button.go, button.go:hover, button.on, .levels button[aria-pressed="true"] {
+  --button-art: url("retro-verde.png");
+  background: transparent;
+  box-shadow: none;
+}
+button.on, .levels button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+button:hover {
+  filter: brightness(1.04);
+}
+button:focus-visible {
+  outline: 3px solid #431663;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+.study .top small {
+  display: inline-block;
+  padding: 3px 11px;
+  border: 1px solid #bde6e1;
+  border-radius: 20px;
+  background: #173e57;
+  color: #fffbea;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.retro-volver, .retro-pista::before, .retro-libro::before,
+.right aside[role="status"]::before {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -.2em;
+  background: center / contain no-repeat;
+}
+.retro-pista::before, .retro-libro::before, .right aside[role="status"]::before {
+  content: "";
+  margin-inline-end: .3em;
+}
+.retro-volver {
+  color: transparent;
+  background-image: url("retro-volver.png");
+}
+.retro-pista::before {
+  background-image: url("retro-pista.png");
+  filter: drop-shadow(0 1px 0 #68431e);
+}
+.retro-libro::before { background-image: url("retro-libro.png"); }
+.right aside[role="status"]::before { background-image: url("retro-acierto.png"); }
+.study main > details {
+  flex: none;
+  padding: 0 14px;
+}
+.retro-libro {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  list-style: none;
+}
+.retro-libro::-webkit-details-marker { display: none; }
+.retro-libro::before { flex: none; margin: 0; }
+.retro-libro::after {
+  content: "";
+  width: .45em;
+  height: .45em;
+  flex: none;
+  margin-inline-start: auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+details[open] > .retro-libro::after {
+  transform: translateY(2px) rotate(225deg);
+}
+@media (max-width: 760px), (max-height: 510px) {
+  .study article { padding: 14px clamp(18px, 4vw, 24px) 16px; }
+  .study article > small {
+    color: #563721;
+    letter-spacing: .04em;
   }
+  .study .row { gap: 7px; }
+  .study #ans {
+    border-radius: 8px;
+    margin-block: 6px 12px;
+  }
+  .study #ans:focus-visible {
+    outline: 2px solid #294e77;
+    outline-offset: 2px;
+  }
+}
+@media (forced-colors: active) {
+  header, article, .hero, button, nav button, button.line, .study .top button {
+    border-image: none;
+    border-color: CanvasText;
+  }
+  .retro-volver { color: ButtonText; background: none; }
+  article::before { display: none; }
+  :focus-visible, button:focus-visible, .study #ans:focus-visible { outline-color: Highlight; }
 }

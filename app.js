@@ -194,7 +194,7 @@ function show(p = page) {
   if (p == 3) {
     out =
       "<div class=top>" +
-      btn(t("← Inicio", "← Home"), "show(0)") +
+      btn('<span class="retro-volver">←</span> ' + t("Inicio", "Home"), "show(0)") +
       crumb +
       btn(t("ES / en", "EN / es"), "d.e=!d.e;show()") +
       "</div><article><small>" +
@@ -245,14 +245,14 @@ function show(p = page) {
       out +=
         "<div class=row>" +
         btn(t("Comprobar", "Check"), "check()", "go") +
-        btn(t("Pista", "Hint"), "d.hint=true;show()") +
+        btn(t("Pista", "Hint"), "d.hint=true;show()", "retro-pista") +
         btn(t("Omitir", "Skip"), "skipItem()") +
         "</div>" +
         (d.hint
           ? "<aside>" + esc(q[(d.explain ?? d.e) ? 4 : 3]) + "</aside>"
           : "");
     out +=
-      "</article><details><summary>" +
+      '</article><details><summary class="retro-libro">' +
       t("Consultar teoría", "Read the explanation") +
       "</summary>" +
       (d.daily ? planTheory() : theory()) +
