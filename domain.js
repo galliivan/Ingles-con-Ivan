@@ -91,6 +91,7 @@ function requireValid(ok) {
 }
 function convert(input) {
   const state = structuredClone(input);
+  validateInterests(state.interests);
   validatePilots(state.pilots);
   const legacy = state.version === undefined;
   requireValid(legacy || state.version === 1);

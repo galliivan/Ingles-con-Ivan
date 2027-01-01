@@ -101,7 +101,9 @@ function show(p = page) {
     out =
       '<h2 class="brand">Aprende inglés con Iván</h2><h2>' +
       t("Plan de hoy", "Today’s plan") +
-      '</h2><article class="hero"><img src="guide.png" alt=""><small>' +
+      "</h2>" +
+      interestInvitation() +
+      '<article class="hero"><img src="guide.png" alt=""><small>' +
       (plan.level || "B2") +
       " · " +
       t("UNIDAD", "UNIT") +

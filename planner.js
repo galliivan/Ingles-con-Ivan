@@ -15,13 +15,13 @@ function cardActivity(c) {
     difficulty: c.difficulty,
     hint: { es: info.cue[0], en: info.cue[1] },
     feedback: { es: lesson.rule[0], en: lesson.rule[1] },
-    example: lesson.example,
+    example: c.example || lesson.example,
   };
 }
 function dayActivity(state, id) {
   if (id.startsWith("var:"))
     return exercises(state).find((a) => a.id === id.slice(4));
-  const c = reviewCards.find((c) => "card:" + c.id === id);
+  const c = id.startsWith("card:") && reviewCardById.get(id.slice(5));
   return c && cardActivity(c);
 }
 const activityLoad = (a) =>
@@ -32,19 +32,22 @@ const activityLoad = (a) =>
       : a.type === "transformation" || a.type === "word_order"
         ? 2
         : a.type === "fill_blank"
-          ? Math.min(4, a.prompt.split("___").length - 1)
+          ? Math.max(1, Math.min(4, a.prompt.split("___").length - 1))
           : 1;
 function dailyPool(state, level, date) {
   const rows = [],
     last = new Map(),
     flagged = new Set();
+  const selectedTopics = state.interests?.topics || [];
+  const avoidFilmBias =
+    selectedTopics.length > 0 && !selectedTopics.includes("video");
   for (const [i, h] of state.h.entries()) {
     if (!h.activityId) continue;
     last.set(h.activityId, i);
     if (h.result === "disputed" || h.result === "ambiguous")
       flagged.add(h.activityId);
   }
-  const add = (id, a, source, priority) => {
+  const add = (id, a, source, priority, topic = null) => {
     const used = last.get(a.id);
     const busy =
       (state.recall?.id === a.id && !state.recall.eventId) ||
@@ -67,7 +70,11 @@ function dailyPool(state, level, date) {
       prompt: promptKey(a.prompt),
       source,
       stage,
-      priority,
+      priority:
+        priority +
+        (topic ? -5 : avoidFilmBias && a.context === "film production" ? 4 : 0),
+      topic,
+      example: topic && a.example,
       last: used ?? -1,
       cost: activityLoad(a),
       difficulty: a.difficulty || 3,
@@ -91,9 +98,9 @@ function dailyPool(state, level, date) {
       add("var:" + a.id, a, "mixed", i >= samples.length ? 0 : 1),
     );
   }
-  for (const c of reviewCards)
+  for (const c of [...selectedInterestCards(state), ...reviewCards])
     if (skills[c.skillId].lesson.startsWith(level))
-      add("card:" + c.id, cardActivity(c), "card", 2);
+      add("card:" + c.id, cardActivity(c), "card", 2, c.topic);
   return rows;
 }
 function chooseMix(pool, memory, limit, ratio) {
@@ -141,6 +148,7 @@ function chooseMix(pool, memory, limit, ratio) {
           (k === 2 && support ? 10 : 0) -
           row.priority * 3 -
           (row.skill && last?.skill === row.skill ? 8 : 0) -
+          (row.topic && last?.topic === row.topic ? 7 : 0) -
           Math.abs(row.difficulty - (m?.difficulty.target || 3)) -
           (row.last + 1) / 100000;
         if (rank > score) {
@@ -186,6 +194,7 @@ function makePlan(state, date) {
     level === "B2" &&
     !state.plan &&
     !state.h.length &&
+    !state.interests?.topics.length &&
     state.keys.length === 12 &&
     limit === 12;
   const picks = initial
@@ -201,7 +210,12 @@ function makePlan(state, date) {
   ].slice(0, duration === 5 ? 1 : 2);
   const notes = focus.map((skill) => {
     const lesson = skillLesson(skill);
-    return { skill, rule: [...lesson.rule], example: lesson.example };
+    const relevant = picks.find((row) => row.skill === skill && row.example);
+    return {
+      skill,
+      rule: [...lesson.rule],
+      example: relevant?.example || lesson.example,
+    };
   });
   const cost = picks.reduce((n, x) => n + x.cost, 0);
   const selected = new Set(picks.map((x) => x.prompt));
@@ -329,14 +343,18 @@ function planSettings() {
     "</div></fieldset>"
   );
 }
+function updateUnstartedPlan() {
+  if (plan.version !== 2 || plan.started || plan.end || plan.n || d.daily)
+    return false;
+  plan = d.plan = makePlan(d, today());
+  return true;
+}
 function setPlanPreferences() {
   d.preferences = {
     level: document.getElementById("pref-level").value,
     duration: Number(document.getElementById("pref-duration").value),
   };
-  const replace =
-    plan.version === 2 && !plan.started && !plan.end && !plan.n && !d.daily;
-  if (replace) plan = d.plan = makePlan(d, today());
+  const replace = updateUnstartedPlan();
   show(0);
   window.scrollTo(0, 0);
   main.insertAdjacentHTML(

@@ -542,6 +542,65 @@ dialog::backdrop {
   cursor: pointer;
   padding: 12px 0;
 }
+.level-progress summary {
+  font-weight: 850;
+  min-height: 44px;
+}
+.level-progress details {
+  border-bottom: 1px solid #bfa76c;
+}
+.level-progress details > button {
+  margin-bottom: 12px;
+}
+.interest-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 8px;
+  border: 2px solid #476595;
+  border-radius: 12px;
+}
+.interest-topics label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: #fffef4;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.interest-topics label:has(input:checked) {
+  background: #dcf3ad;
+}
+.interest-topics input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: #2f691e;
+}
+.interest-custom input {
+  margin: 5px 0 0;
+  font-size: 16px;
+}
+.interest-help {
+  margin: 5px 0 14px;
+  font-size: 14px;
+}
+.interest-settings {
+  padding-bottom: 14px;
+}
+.interest-settings p {
+  margin: 6px 0;
+}
+.interest-settings p:empty {
+  margin: 0;
+}
 
 /* Keep the focus ring legible against both the sky and the cream panels. */
 :focus-visible, button:focus-visible {
@@ -624,6 +683,14 @@ button.on, .levels button[aria-pressed="true"] {
 }
 button:hover {
   filter: brightness(1.04);
+}
+button.interest-invite {
+  margin-top: 17px;
+  padding: 7px 14px;
+  border: 2px solid #345679;
+  border-radius: 12px;
+  border-image: none;
+  background: #fff8e3;
 }
 button:focus-visible {
   outline: 3px solid #431663;

@@ -256,3 +256,11 @@ const reviewCards = Object.entries(skills).flatMap(([skillId, s]) =>
     difficulty: [3, 3, 4][i],
   })),
 );
+const reviewCardById = new Map(
+  [...reviewCards, ...interestCards].map((card) => [card.id, card]),
+);
+
+function selectedInterestCards(state) {
+  const topics = state.interests?.topics || [];
+  return interestCards.filter((card) => topics.includes(card.topic));
+}

@@ -187,6 +187,109 @@ function historyEntry(e) {
   );
 }
 
+function levelPracticeProgress(level, memory) {
+  const topics = Object.keys(skills).filter((id) =>
+    skills[id].lesson.startsWith(level),
+  );
+  const consolidated = topics.filter(
+    (id) => memory[id]?.stage === "CONSOLIDATED",
+  );
+  const units = catalog[level];
+  const readyUnits = units.filter((unit) =>
+    unit.lessons.some((lesson) => lesson.tasks),
+  );
+  const measuredLessons = new Set(topics.map((id) => skills[id].lesson));
+  // A pilot can reach 100% without covering the level. Keep the advancement rule separate.
+  const fullCoverage = units.every((unit) =>
+    unit.lessons.every(
+      (lesson) => lesson.tasks && measuredLessons.has(lesson.id),
+    ),
+  );
+  const levels = Object.keys(catalog);
+  const next = levels[levels.indexOf(level) + 1];
+  const percent = topics.length
+    ? Math.floor((100 * consolidated.length) / topics.length)
+    : 0;
+  const recommend =
+    fullCoverage &&
+    percent >= 80 &&
+    next &&
+    catalog[next].some((unit) => unit.lessons.some((lesson) => lesson.tasks));
+  return {
+    topics,
+    consolidated,
+    ready: readyUnits.length,
+    total: units.length,
+    percent,
+    next,
+    recommend,
+  };
+}
+
+function historyLevelProgress(memory) {
+  const active = plan.level || "B2";
+  return (
+    '<article class="journal level-progress"><h2>' +
+    t("Avance de la práctica disponible", "Progress in available practice") +
+    "</h2>" +
+    dailyLevels
+      .map((level) => {
+        const progress = levelPracticeProgress(level, memory);
+        const count = progress.consolidated.length;
+        const status = (id) =>
+          progress.consolidated.includes(id)
+            ? t("Consolidada", "Consolidated")
+            : t("Por consolidar", "Still practising");
+        return (
+          (level === active ? "<details open>" : "<details>") +
+          "<summary>" +
+          level +
+          " · " +
+          progress.percent +
+          " %</summary><p>" +
+          count +
+          " / " +
+          progress.topics.length +
+          " " +
+          t("competencias consolidadas", "skills consolidated") +
+          "</p><p>" +
+          progress.ready +
+          " / " +
+          progress.total +
+          " " +
+          t(
+            "unidades del nivel con ejercicios",
+            "units in this level with exercises",
+          ) +
+          "</p><ul>" +
+          progress.topics
+            .map(
+              (id) =>
+                "<li>" +
+                esc(label(skills[id].name)) +
+                " · " +
+                status(id) +
+                "</li>",
+            )
+            .join("") +
+          "</ul>" +
+          (progress.percent >= 80 && progress.next
+            ? btn(
+                (progress.recommend
+                  ? t("Probá una actividad de ", "Try an activity in ")
+                  : t("Explorá el temario de ", "Explore the outline for ")) +
+                  progress.next,
+                "openLevel('" + progress.next + "')",
+              )
+            : "") +
+          "</details>"
+        );
+      })
+      .join("") +
+    "</article>"
+  );
+}
+
 function historyView() {
   const events = evidenceFor(d);
   const groups = new Map();
@@ -203,7 +306,8 @@ function historyView() {
   const title = (s) => '<h1 tabindex="-1">' + s + "</h1>";
   const id = historySkill;
   if (!groups.has(id)) {
-    let html = title(t("Mi historial", "My history"));
+    let html =
+      title(t("Mi historial", "My history")) + historyLevelProgress(memory);
     if (!events.length)
       return (
         html +

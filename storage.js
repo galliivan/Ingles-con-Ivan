@@ -135,6 +135,7 @@ function toolsPanel() {
       .join("") +
     "</select></label>" +
     planSettings() +
+    interestSettings() +
     "<div class=row>" +
     btn(t("Exportar respaldo", "Export backup"), "backup(d)") +
     (original !== null

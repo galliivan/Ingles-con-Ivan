@@ -25,7 +25,9 @@ function nextRecall(state, date, memory) {
     (["guide", "defer"].includes(m.support) ||
       ["support", "prerequisite"].includes(m.difficulty.decision));
   const ids = new Map(state.h.map((h, i) => [h.activityId, i]));
-  const cards = reviewCards.filter((c) => c.skillId === m.skillId);
+  const cards = [...selectedInterestCards(state), ...reviewCards].filter(
+    (card) => card.skillId === m.skillId,
+  );
   const target = m.difficulty.target ?? 3;
   cards.sort(
     (a, b) =>
@@ -50,7 +52,7 @@ function nextRecall(state, date, memory) {
 function validateRecall(state) {
   const row = state.recall;
   if (!row) return;
-  const card = reviewCards.find((c) => c.id === row.id);
+  const card = reviewCardById.get(row.id);
   requireValid(
     card &&
       typeof row.answer === "string" &&
@@ -76,7 +78,7 @@ function recallPanel() {
   const date = today(),
     memory = levelMemory(date);
   const row = nextRecall(d, date, memory);
-  const card = reviewCards.find((c) => c.id === row?.id);
+  const card = reviewCardById.get(row?.id);
   const upcoming = Object.values(memory)
     .filter((m) => Object.hasOwn(skills, m.skillId) && m.next && m.next > date)
     .sort((a, b) => a.next.localeCompare(b.next));
@@ -135,7 +137,7 @@ function submitRecall(action = "answer") {
   if (!row || row.eventId) return;
   if (action === "answer" && !row.answer.trim())
     return main.querySelector("input").focus();
-  const card = reviewCards.find((c) => c.id === row.id);
+  const card = reviewCardById.get(row.id);
   const correct = card.answers.some(
     (a) => normalizeAnswer(a) === normalizeAnswer(row.answer),
   );
@@ -178,7 +180,7 @@ function submitRecall(action = "answer") {
 }
 function recallView() {
   const row = d.recall,
-    card = reviewCards.find((c) => c.id === row.id);
+    card = reviewCardById.get(row.id);
   const info = skills[card.skillId],
     lesson = skillLesson(card.skillId);
   const index = d.h.findIndex((h) => h.eventId === row.eventId);
@@ -200,7 +202,7 @@ function recallView() {
         "<aside>" +
         t("Ejemplo", "Example") +
         " · " +
-        esc(lesson.example) +
+        esc(card.example || lesson.example) +
         "<p>" +
         esc(explanation(lesson.rule)) +
         "</p></aside>";

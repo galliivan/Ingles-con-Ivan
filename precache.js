@@ -1,4 +1,4 @@
-const version = "94d9e692d9ed83a588193ba82f1acf4bd58991b72f578626170c822f6c3814fe";
+const version = "b4af8dcf3ba536fe0aa8c0829217eaf8c986f1fb373410a22f9abaf82525e646";
 const files = [
   [
     "activities.js",
@@ -6,7 +6,7 @@ const files = [
   ],
   [
     "app.js",
-    "sha256-s4akKry4Xk2PUwNENyIzjxZRs/yd3y8PVs/CYoYi89c="
+    "sha256-RoxsX3vIOqwEpvhI4x+kmoDtbyRF8xAMntHaC4H9QC4="
   ],
   [
     "catalog.js",
@@ -18,7 +18,7 @@ const files = [
   ],
   [
     "domain.js",
-    "sha256-IVcJJXb2dFrqLb18IMO13nCBb/agCvzS8IMvupGFcOk="
+    "sha256-9WBUlzJ/ErvhJzksws8+lGJ39YeN227MOwl+zPoNxFY="
   ],
   [
     "evidence.js",
@@ -26,7 +26,7 @@ const files = [
   ],
   [
     "exchange.js",
-    "sha256-wUwzDPyeM0bDW5d8j0NWhGQNB/SM1L29HqrTc/Rbb1M="
+    "sha256-yHpILWfwzXOmAsfpmENlVv1beU6g2/cxyD8CQV3vVN0="
   ],
   [
     "fondo-horizontal.webp",
@@ -42,7 +42,7 @@ const files = [
   ],
   [
     "history.js",
-    "sha256-zX+sdUeoWEvrNeNIVYeL3bcuaEtjFfN7hJ7roDwzaXY="
+    "sha256-CQGuFufcXFrTy8fyWvPQAkDBQi5YaU2a6gEaILNCmIQ="
   ],
   [
     "icon-192.png",
@@ -54,11 +54,19 @@ const files = [
   ],
   [
     "index.html",
-    "sha256-Ok5b3ltl3TtTm1jaXww8f7icjttQ1Eh5NBaAX5f9O74="
+    "sha256-j5nci3hqZ5toWvczOx4qzpOlNB/pZ4cwgQ0sKAPBlfI="
   ],
   [
     "install.js",
     "sha256-FSvPkQAMgbq4Qb+8PgIwvjUcPoOLL3rjgbLXUP+y+zE="
+  ],
+  [
+    "interest-bank.js",
+    "sha256-qY7ZvlXTJeFXAe7LCt4wJCIENogDH11bZaZw++KW5Gs="
+  ],
+  [
+    "interests.js",
+    "sha256-xLwbNawwwuigTZV/gckq4JaI73w08R08SvUFoesBejg="
   ],
   [
     "manifest.webmanifest",
@@ -70,7 +78,7 @@ const files = [
   ],
   [
     "planner.js",
-    "sha256-koeXeHg/6y3l74zDkyRhIxL82saCiQvKljO5PR6Iy/o="
+    "sha256-92SnwqUrAN9+YS8BqZS9LEBynImyNnh1Qi6q2QtYAfw="
   ],
   [
     "practice.js",
@@ -82,7 +90,7 @@ const files = [
   ],
   [
     "recall.js",
-    "sha256-KSYSscxzWZ3FQHsol+9v8YvyseE3lzPbNp6NjHPCVYU="
+    "sha256-LHTsqUGsm0BndJ91xqfajmwsETWDNNpCtuyZ0XXHnls="
   ],
   [
     "retro-acierto.png",
@@ -118,14 +126,14 @@ const files = [
   ],
   [
     "retro.css",
-    "sha256-tReXvhjzIBwI7jK0c2oTPA13wpK+f8ermWGci+cax98="
+    "sha256-2+TuYuD8OfGQKeP20N6/nABmkMP3fcCGPTx95LSfQQI="
   ],
   [
     "review-bank.js",
-    "sha256-H+b7tnF7mSFNI1ZjdX3OMXuG4mVaxAoLeKLj7HKYnlE="
+    "sha256-arZ3pzTV2g+LvMY2+jyMhVp2MpumBSeF9oj/KFtLJDA="
   ],
   [
     "storage.js",
-    "sha256-lb0guNrDuJxDSn6e+y7ZK4J4H/WPe91Di9wxFgGo1/s="
+    "sha256-s4iYt2y0UPg1smRnGghH4HjgiQhIQj04JxkTF55FheI="
   ]
 ];
