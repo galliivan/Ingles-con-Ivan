@@ -82,7 +82,7 @@ async function boot() {
     d = fresh();
   }
   plan = d.plan;
-  show(0);
+  showStartingScreen();
 }
 function download(raw, name) {
   const a = document.createElement("a");

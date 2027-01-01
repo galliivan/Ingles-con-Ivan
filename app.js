@@ -187,7 +187,13 @@ function show(p = page) {
       "</h2>" +
       mixSummary() +
       planTheory() +
-      btn(t("Empezar práctica →", "Start practice →"), "begin()", "go") +
+      btn(
+        plan.started
+          ? t("Continuar práctica →", "Continue practice →")
+          : t("Empezar práctica →", "Start practice →"),
+        "begin()",
+        "go",
+      ) +
       "</article>";
   if (p == 3 && d.daily)
     crumb =
@@ -323,6 +329,7 @@ function show(p = page) {
     }
   }
   fit();
+  recordScreenLocation();
 }
 let sceneWidth = 0,
   sceneHeight = 0;

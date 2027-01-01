@@ -1,4 +1,4 @@
-const version = "f3962212878b09ee2f244b32c47fc101985dca93ed8520541ea7e9f7ffa44e93";
+const version = "ee61980ba9a5c5e09bda676ecb8a772913599da7993e43f06a56fe93c604d9ea";
 const files = [
   [
     "activities.js",
@@ -6,7 +6,7 @@ const files = [
   ],
   [
     "app.js",
-    "sha256-RoxsX3vIOqwEpvhI4x+kmoDtbyRF8xAMntHaC4H9QC4="
+    "sha256-qrBwMp0ecjrh2UXjv/w0KrCxKySUAVH8KayZJlIIM4c="
   ],
   [
     "catalog.js",
@@ -54,7 +54,7 @@ const files = [
   ],
   [
     "index.html",
-    "sha256-j5nci3hqZ5toWvczOx4qzpOlNB/pZ4cwgQ0sKAPBlfI="
+    "sha256-uu2ZiZ+1RoZCTcJwtSnTQIgPlZgpfMqa8z3A1m6TkAI="
   ],
   [
     "install.js",
@@ -75,6 +75,10 @@ const files = [
   [
     "memory.js",
     "sha256-R1ASVVOTcRq08WX7VleUEzq0jOnS6B1sUCAlOL5oHRk="
+  ],
+  [
+    "navigation.js",
+    "sha256-g7TbSnbq+EYw6rEe9GSf0t0V9PRrPQ+wIG9dZs8BG2Y="
   ],
   [
     "planner.js",
@@ -134,6 +138,6 @@ const files = [
   ],
   [
     "storage.js",
-    "sha256-s4iYt2y0UPg1smRnGghH4HjgiQhIQj04JxkTF55FheI="
+    "sha256-Ol65t+pJDo3QII0NTITwZTq/dKIwu59GcdbLX+Gv0PA="
   ]
 ];
