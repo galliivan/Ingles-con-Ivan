@@ -13,7 +13,7 @@ body::before {
   height: var(--scene, 100lvh);
   pointer-events: none;
   z-index: -1;
-  background: #47b7f5 url("fondo-horizontal.webp") center / cover no-repeat;
+  background: #47b7f5 url("fondo-horizontal.webp") center top / cover no-repeat;
 }
 @media (orientation: portrait) {
   body::before {

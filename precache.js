@@ -1,4 +1,4 @@
-const version = "e9be72c1d695798e1d024d25bd6d087b9e8ff7248afe91e420b87e57c50af6a3";
+const version = "b5328f2a98c1e6ae9f483d43202d40746cdfdd170b83593a1b36b4f3151b0dd9";
 const files = [
   [
     "activities.js",
@@ -30,11 +30,11 @@ const files = [
   ],
   [
     "fondo-horizontal.webp",
-    "sha256-oA4jpnKf1JV+BWb7WjAJ0FQjfTN+0dMwGJnqyiY+twA="
+    "sha256-vFK/ikTsy00MZ1QLiJ/6ozIaQXLYzL/0eMu9pnEgEVA="
   ],
   [
     "fondo-vertical.webp",
-    "sha256-sQanTc6Xmuk2Eymo5lAEeoo4T5a/kmY3NAJeKRUcTGc="
+    "sha256-7ZtilWJXnaR/mmAEIMcp1jx3wU//NEFH3Ay9kNzUv/s="
   ],
   [
     "guide.png",
@@ -118,7 +118,7 @@ const files = [
   ],
   [
     "retro.css",
-    "sha256-fa1aWSJjuibv6Dnak+6uNOS88ZQBeHQZWqZBqu0akDw="
+    "sha256-PXgHbcy+uEl4LMXEIephzTe7U5XJTcku0lqSaYooypQ="
   ],
   [
     "review-bank.js",
