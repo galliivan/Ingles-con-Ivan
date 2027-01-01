@@ -264,10 +264,14 @@ function controls(a, v) {
         .map(
           (_, i) =>
             "<label>" +
-            t("Respuesta", "Answer") +
-            " " +
-            (i + 1) +
-            '<input required maxlength="300" autocomplete="off" value="' +
+            (a.type === "transformation"
+              ? t("Tu oración", "Your sentence")
+              : t("Respuesta", "Answer") + " " + (i + 1)) +
+            '<input required maxlength="300" autocomplete="off" aria-describedby="' +
+            (a.type === "transformation"
+              ? "activity-instructions activity-source"
+              : "activity-instructions") +
+            '" value="' +
             esc(v[i] || "") +
             '" oninput="editValue(' +
             i +
@@ -275,6 +279,39 @@ function controls(a, v) {
         )
         .join("");
   }
+}
+function transformationContext(a) {
+  if (a.type !== "transformation") return "";
+  if (missingTransformationSource(a))
+    return (
+      '<p class="transformation-source">' +
+      t(
+        "Consigna del formato anterior. Si tu respuesta difiere del modelo, queda sin evaluar.",
+        "This prompt uses the older format. If your answer differs from the model, it is left unscored.",
+      ) +
+      "</p>"
+    );
+  const single = a.sourceSentences.length === 1;
+  return (
+    '<div class="transformation-source"><h3>' +
+    (single
+      ? t("Oración de partida", "Source sentence")
+      : t("Oraciones de partida", "Source sentences")) +
+    "</h3>" +
+    (single
+      ? '<p lang="en">' + esc(a.sourceSentences[0]) + "</p>"
+      : '<ol lang="en">' +
+        a.sourceSentences.map((s) => "<li>" + esc(s) + "</li>").join("") +
+        "</ol>") +
+    (a.requiredPhrases.length
+      ? "<p><strong>" +
+        t("Conservá en tu respuesta", "Keep in your answer") +
+        '</strong><br><span lang="en">' +
+        a.requiredPhrases.map(esc).join(" · ") +
+        "</span></p>"
+      : "") +
+    "</div>"
+  );
 }
 function practiceView() {
   const a = exercise(),
@@ -299,9 +336,17 @@ function practiceView() {
         exercises().length) +
     '</small><h2 tabindex="-1">' +
     label(formatNames[a.type]) +
-    '</h2><p lang="en">' +
+    "</h2>" +
+    (a.type === "transformation"
+      ? '<h3 class="activity-instructions-label">' +
+        t("Consigna", "Instructions") +
+        "</h3>"
+      : "") +
+    '<p id="activity-instructions" lang="en">' +
     esc(a.prompt) +
     "</p>";
+  if (a.type === "transformation")
+    html += '<div id="activity-source">' + transformationContext(a) + "</div>";
   html +=
     importedTheory(a) ||
     (page === 9
@@ -326,13 +371,23 @@ function practiceView() {
       t("Omitir", "Skip") +
       "</button></div></form></article>"
     );
-  const skipped = event.result === "skipped";
+  const result = evaluatedActivityResult(event, a);
+  const skipped = result === "skipped";
+  const unscored =
+    result === "ambiguous" &&
+    !event.review &&
+    transformationNeedsReview(a, event.answer);
   const { actual, expected } = grade(a, v);
   html +=
     "<aside role=status>" +
-    (event.retry && event.result === "assisted"
-      ? t("Correcto en el reintento", "Correct on retry")
-      : resultLabel(event.result)) +
+    (unscored && missingTransformationSource(a)
+      ? t(
+          "Sin evaluar · consigna del formato anterior",
+          "Unscored · older prompt format",
+        )
+      : event.retry && result === "assisted"
+        ? t("Correcto en el reintento", "Correct on retry")
+        : resultLabel(result)) +
     "</aside>";
   expected.forEach((solution, i) => {
     const question = a.left?.[i]?.text || a.questions?.[i]?.prompt;
@@ -340,26 +395,50 @@ function practiceView() {
     if (!skipped)
       html +=
         '<div class="response">' +
-        (event.result === "review"
+        (result === "review"
           ? compareWords(actual[i], solution)
           : esc(actual[i])) +
         "</div>";
-    html += "<strong>" + esc(solution) + "</strong>";
+    if (a.type === "transformation")
+      html +=
+        '<small class="reference-label">' +
+        t("Respuesta de referencia", "Reference answer") +
+        "</small>";
+    html += '<strong lang="en">' + esc(solution) + "</strong>";
     if (a.questions)
       html += "<blockquote>" + esc(a.questions[i].evidence) + "</blockquote>";
   });
   if (a.correction) html += "<p><strong>" + esc(a.correction) + "</strong></p>";
+  if (result === "review" && a.requiredPhrases?.length) {
+    const omitted = a.requiredPhrases.filter(
+      (phrase) => !includesPhrase(actual[0], phrase),
+    );
+    if (omitted.length)
+      html +=
+        "<p>" +
+        t(
+          "La consigna pedía conservar ",
+          "The instructions asked you to keep ",
+        ) +
+        '<strong lang="en">' +
+        omitted.map(esc).join(" · ") +
+        "</strong>.</p>";
+  }
   html +=
-    "<p>" +
-    esc(translate(a.feedback)) +
-    "</p>" +
-    coaching(event.eventId) +
+    (unscored
+      ? "<p>" +
+        t(
+          "Tu respuesta está guardada. Podés pedir una revisión o seguir con el plan.",
+          "Your answer is saved. You can request a review or continue.",
+        ) +
+        "</p>"
+      : "<p>" + esc(translate(a.feedback)) + "</p>" + coaching(event.eventId)) +
     "<details><summary>" +
     t("Otro ejemplo", "Another example") +
     "</summary>" +
     esc(a.example) +
     "</details><div class=row>";
-  if (event.result === "review" && !event.review)
+  if ((result === "review" || unscored) && !event.review)
     html += btn(
       t(
         "Creo que mi respuesta también es válida",
@@ -429,7 +508,7 @@ function submitMixed(skip) {
     date: today(),
     at: new Date().toISOString(),
     question: [
-      a.prompt,
+      activityPrompt(a),
       a.text,
       ...(a.questions || a.left || a.segments || a.options || []).map(
         (x) => x.prompt || x.text,
@@ -447,7 +526,9 @@ function submitMixed(skip) {
         ? row.hint || row.retry
           ? "assisted"
           : "ok"
-        : "review",
+        : transformationNeedsReview(a, actual[0])
+          ? "ambiguous"
+          : "review",
   });
   if (page === 9 && skip) return finishMixedDay();
   show(page);
@@ -520,7 +601,13 @@ function resultLabel(result) {
 }
 function flagEvent(index) {
   const h = d.h[index];
-  if (h?.result !== "review" || h.review) return;
+  if (
+    !h ||
+    h.review ||
+    (h.result !== "review" &&
+      (h.result !== "ambiguous" || h.type !== "transformation"))
+  )
+    return;
   h.result = "disputed";
   show();
 }

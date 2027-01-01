@@ -27,7 +27,11 @@ const types = {
     right: choices,
     pairs: arrayOf(arrayOf(idField, 2, 2)),
   },
-  transformation: { acceptedAnswers: variants },
+  transformation: {
+    acceptedAnswers: variants,
+    sourceSentences: arrayOf({ ...str, maxLength: 350 }, 1, 4),
+    requiredPhrases: arrayOf({ ...str, maxLength: 100 }, 0, 8),
+  },
   reading: {
     text: { ...str, maxLength: 3200 },
     questions: arrayOf(
@@ -37,9 +41,10 @@ const types = {
     ),
   },
 };
-const activitySchema = {
-  oneOf: Object.entries(types).map(([type, fields]) =>
-    shape({
+const oldTransformationFields = ["sourceSentences", "requiredPhrases"];
+function activityContract(optional = []) {
+  const oneOf = Object.entries(types).map(([type, fields]) => {
+    const branch = shape({
       type: { const: type },
       id: idField,
       lessonId: idField,
@@ -51,9 +56,14 @@ const activitySchema = {
       feedback: bilingual,
       example: str,
       ...fields,
-    }),
-  ),
-};
+    });
+    branch.required = branch.required.filter((key) => !optional.includes(key));
+    return branch;
+  });
+  return { oneOf };
+}
+const activitySchema = activityContract();
+const storedActivitySchema = activityContract(oldTransformationFields);
 function fits(x, s) {
   if (s.oneOf) return s.oneOf.filter((y) => fits(x, y)).length === 1;
   if (s.const) return x === s.const;
@@ -72,9 +82,10 @@ function fits(x, s) {
         x &&
         typeof x === "object" &&
         !Array.isArray(x) &&
-        Object.keys(x).length === s.required.length &&
-        s.required.every(
-          (k) => Object.hasOwn(x, k) && fits(x[k], s.properties[k]),
+        s.required.every((k) => Object.hasOwn(x, k)) &&
+        Object.entries(x).every(
+          ([k, value]) =>
+            Object.hasOwn(s.properties, k) && fits(value, s.properties[k]),
         )
       );
     case "array":
@@ -92,9 +103,71 @@ const activitySkills = {
   "B2.M01.U01.L03": ["grammar.perfect.contrast"],
   "B2.M01.U01.L04": ["reading.production"],
 };
+const activityPrompt = (activity) =>
+  [activity.prompt, ...(activity.sourceSentences || [])].join(" · ");
+
+function missingTransformationSource(activity) {
+  return activity?.type === "transformation" && !activity.sourceSentences;
+}
+function transformationNeedsReview(activity, answer) {
+  return (
+    activity?.type === "transformation" &&
+    (!activity.sourceSentences ||
+      activity.requiredPhrases.every((phrase) =>
+        includesPhrase(answer, phrase),
+      ))
+  );
+}
+function evaluatedActivityResult(event, activity) {
+  if (
+    event.result === "review" &&
+    !event.review &&
+    transformationNeedsReview(activity, event.answer)
+  )
+    return "ambiguous";
+  return event.result;
+}
+function phraseTokens(s) {
+  return (
+    normalizeAnswer(s).match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) || []
+  ).join(" ");
+}
+function includesPhrase(text, phrase) {
+  const words = phraseTokens(phrase);
+  return (
+    words.length > 0 &&
+    (" " + phraseTokens(text) + " ").includes(" " + words + " ")
+  );
+}
+function transformationProblem(a) {
+  if (a.sourceSentences === undefined && a.requiredPhrases === undefined)
+    return "";
+  if (
+    !a.sourceSentences ||
+    new Set(a.sourceSentences.map(phraseTokens)).size !==
+      a.sourceSentences.length ||
+    (/\b(?:two|both|2) (?:source )?sentences\b/i.test(a.prompt) &&
+      a.sourceSentences.length !== 2)
+  )
+    return "sourceSentences";
+  if (
+    !a.requiredPhrases ||
+    new Set(a.requiredPhrases.map(phraseTokens)).size !==
+      a.requiredPhrases.length ||
+    a.requiredPhrases.some(
+      (phrase) =>
+        ![a.prompt, ...a.sourceSentences].some((line) =>
+          includesPhrase(line, phrase),
+        ) ||
+        !a.acceptedAnswers.every((answer) => includesPhrase(answer, phrase)),
+    )
+  )
+    return "requiredPhrases";
+  return "";
+}
 function validActivity(a) {
   if (
-    !fits(a, activitySchema) ||
+    !fits(a, storedActivitySchema) ||
     !Object.hasOwn(activitySkills, a.lessonId) ||
     !activitySkills[a.lessonId].includes(a.skillId)
   )
@@ -146,7 +219,7 @@ function validActivity(a) {
             a.acceptedAnswers.every((x) => Array.isArray(x) && x.length === n);
     }
     case "transformation":
-      return true;
+      return !transformationProblem(a);
   }
 }
 const options = (...xs) => xs.map((text, i) => ({ id: "x" + i, text }));
@@ -270,13 +343,18 @@ const samples = [
     "transformation",
     3,
     0,
-    "We started travelling on Monday and we’re still travelling. Rewrite with the present perfect continuous. Start with We and end with since Monday.",
+    "Join the two sentences using the present perfect continuous. Start with We, include been, and end with since Monday.",
     "Usá have, been y el verbo en -ing.",
     "Use have, been and the -ing form.",
     "El continuo expresa que el viaje sigue. Travelling y traveling son grafías válidas.",
     "The continuous shows the trip is ongoing. Both travelling and traveling are valid.",
     "They’ve been touring since Friday.",
     {
+      sourceSentences: [
+        "We started travelling on Monday.",
+        "We’re still travelling.",
+      ],
+      requiredPhrases: ["been", "since Monday"],
       acceptedAnswers: [
         "We have been travelling since Monday.",
         "We’ve been travelling since Monday.",

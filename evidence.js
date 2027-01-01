@@ -43,7 +43,7 @@ function evidenceFor(state) {
           difficulty: a.difficulty,
         }
       : dailyReference.get(h.question);
-    return { ...base, ...h };
+    return { ...base, ...h, result: evaluatedActivityResult(h, a) };
   });
 }
 function logAttempt(event) {

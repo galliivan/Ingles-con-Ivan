@@ -1,8 +1,8 @@
-const version = "b4af8dcf3ba536fe0aa8c0829217eaf8c986f1fb373410a22f9abaf82525e646";
+const version = "f3962212878b09ee2f244b32c47fc101985dca93ed8520541ea7e9f7ffa44e93";
 const files = [
   [
     "activities.js",
-    "sha256-4Cyu8TOga6EEW9dCrPBfEY6KBfnHE+ejg9iHZ+5XNLA="
+    "sha256-5+VvDTYS4zaW5VfAyaATQFK2R+UwpvVYeeXDZxQ1Qr0="
   ],
   [
     "app.js",
@@ -22,11 +22,11 @@ const files = [
   ],
   [
     "evidence.js",
-    "sha256-OCWVYvwDaDr9dlYKzr5lT74Y0ONQi+Lo+DWPcJkp7uo="
+    "sha256-BB9gEvLRey6rYk+BVhAtb8vI2IoCOOyaJM6qW4Jl4WY="
   ],
   [
     "exchange.js",
-    "sha256-yHpILWfwzXOmAsfpmENlVv1beU6g2/cxyD8CQV3vVN0="
+    "sha256-MJSZoRE/v7eArXsIAfEaX1xZ2D64kUiyh/BVQFYMuUc="
   ],
   [
     "fondo-horizontal.webp",
@@ -78,15 +78,15 @@ const files = [
   ],
   [
     "planner.js",
-    "sha256-92SnwqUrAN9+YS8BqZS9LEBynImyNnh1Qi6q2QtYAfw="
+    "sha256-kdvW1gtD+zy/cdcsaIyag0Hu92MwdcQ+L7ZSA/hFZlU="
   ],
   [
     "practice.js",
-    "sha256-kFJbxkPuGNj4cMT1d3Ero4qFX6j4ju+CWL2NpORIi+4="
+    "sha256-dVBcp81foXujJ03GoK6qIRxB3aPLkDoSRdRiXbNNe+8="
   ],
   [
     "protocol.js",
-    "sha256-m/Mbihu8P6D2yOfuoV9oUu0NrxtSI8H9YwUmHY3gFXk="
+    "sha256-CorspLz8wVbYMyUwr+OiRDKqTkG01itSoN95LsN0urE="
   ],
   [
     "recall.js",
@@ -126,7 +126,7 @@ const files = [
   ],
   [
     "retro.css",
-    "sha256-2+TuYuD8OfGQKeP20N6/nABmkMP3fcCGPTx95LSfQQI="
+    "sha256-QV7ARch4HH/rgbrhedZCEvYe2LDQDksgpf7044YfBcM="
   ],
   [
     "review-bank.js",

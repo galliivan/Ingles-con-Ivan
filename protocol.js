@@ -9,9 +9,6 @@ const actions = [
   "ASSESS",
 ];
 const allowedSkills = Object.values(activitySkills).flat();
-const v1Activities = structuredClone(activitySchema);
-for (const branch of v1Activities.oneOf)
-  branch.required = branch.required.filter((k) => k !== "example");
 const packageSchema = shape({
   protocolVersion: { const: "1.0" },
   requestId: idField,
@@ -30,7 +27,7 @@ const packageSchema = shape({
     0,
     4,
   ),
-  activities: arrayOf(v1Activities, 0, 30),
+  activities: arrayOf(activityContract(["example"]), 0, 30),
   reviews: arrayOf(
     shape({
       eventId: idField,
@@ -42,6 +39,17 @@ const packageSchema = shape({
     50,
   ),
 });
+const storedPackageSchema = {
+  ...packageSchema,
+  properties: {
+    ...packageSchema.properties,
+    activities: arrayOf(
+      activityContract(["example", ...oldTransformationFields]),
+      0,
+      30,
+    ),
+  },
+};
 function issue(path, es, en) {
   const error = new Error(path + " · " + t(es, en));
   error.path = path;
@@ -150,7 +158,7 @@ function checkActivities(state, rows, path) {
     new Set([...existing.map((a) => a.id), ...state.keys]),
   );
   const seen = new Set(
-    [...existing.map((a) => a.prompt), ...items(state).map((x) => x[1])].map(
+    [...existing.map(activityPrompt), ...items(state).map((x) => x[1])].map(
       promptKey,
     ),
   );
@@ -164,9 +172,10 @@ function checkActivities(state, rows, path) {
         "Competencia ajena a la lección",
         "Skill does not belong to lesson",
       );
-    if (seen.has(promptKey(a.prompt)))
+    const key = promptKey(activityPrompt(a));
+    if (seen.has(key))
       issue(at + ".prompt", "Consigna repetida", "Duplicate prompt");
-    seen.add(promptKey(a.prompt));
+    seen.add(key);
     if (a.options) checkChoice(a, at);
     if (a.segments && !a.segments.some((o) => o.id === a.key))
       issue(at + ".key", "Segmento inexistente", "Unknown segment");
@@ -181,6 +190,21 @@ function checkActivities(state, rows, path) {
             "Quote missing from passage",
           );
       });
+    if (a.type === "transformation") {
+      const problem = transformationProblem(a);
+      if (problem === "sourceSentences")
+        issue(
+          at + ".sourceSentences",
+          "Incluí las oraciones de partida por separado. Si pedís unir dos, escribí las dos.",
+          "List the source sentences separately. If the task asks to join two, include both.",
+        );
+      if (problem === "requiredPhrases")
+        issue(
+          at + ".requiredPhrases",
+          "Cada frase obligatoria debe aparecer en la consigna o en el texto de partida y en todas las variantes.",
+          "Each required phrase must be shown in the instructions or source text and appear in every answer variant.",
+        );
+    }
     if (!validActivity(a))
       issue(
         at,
@@ -214,7 +238,7 @@ function parseImport(raw, state) {
       const seen = new Set(
         [
           ...items(state).map((x) => x[1]),
-          ...exercises(state).map((a) => a.prompt),
+          ...exercises(state).map(activityPrompt),
         ].map(promptKey),
       );
       body.forEach((a, i) => {
@@ -245,8 +269,11 @@ function parseImport(raw, state) {
     checkActivities(state, body, "$");
     return { activities: body, reviews: [], lessons: [], decisions: [] };
   }
-  inspectValue(body, packageSchema);
   const exchange = state.exchange;
+  const previous = exchange?.packages.find(
+    (p) => p.packageId === body?.packageId,
+  );
+  inspectValue(body, previous ? storedPackageSchema : packageSchema);
   const request = exchange?.requests.find((r) => r.id === body.requestId);
   if (!request || request.owner !== exchange.owner)
     issue(
@@ -254,9 +281,6 @@ function parseImport(raw, state) {
       "Pedido desconocido para este perfil",
       "Unknown request for this profile",
     );
-  const previous = exchange.packages.find(
-    (p) => p.packageId === body.packageId,
-  );
   if (previous) {
     if (sameJSON(previous, body)) return { duplicate: true };
     issue(
@@ -338,7 +362,7 @@ function checkExchange(state) {
   }
   const ids = new Set();
   for (const p of x.packages) {
-    inspectValue(p, packageSchema);
+    inspectValue(p, storedPackageSchema);
     requireValid(
       !ids.has(p.packageId) &&
         known.has(p.requestId) &&

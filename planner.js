@@ -67,7 +67,7 @@ function dailyPool(state, level, date) {
     rows.push({
       id,
       skill: a.skillId,
-      prompt: promptKey(a.prompt),
+      prompt: promptKey(activityPrompt(a)),
       source,
       stage,
       priority:
@@ -94,9 +94,10 @@ function dailyPool(state, level, date) {
         i >= state.base + 9 ? 0 : 3,
       ),
     );
-    exercises(state).forEach((a, i) =>
-      add("var:" + a.id, a, "mixed", i >= samples.length ? 0 : 1),
-    );
+    exercises(state).forEach((a, i) => {
+      if (!missingTransformationSource(a))
+        add("var:" + a.id, a, "mixed", i >= samples.length ? 0 : 1);
+    });
   }
   for (const c of [...selectedInterestCards(state), ...reviewCards])
     if (skills[c.skillId].lesson.startsWith(level))
