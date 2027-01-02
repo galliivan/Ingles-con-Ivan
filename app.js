@@ -83,10 +83,15 @@ function show(p = page) {
     "</nav>" +
     btn(t("ES / en", "EN / es"), "d.e=!d.e;show()");
   let out = "";
-
-  if ((!p || p === 5) && !plan.ids.length) {
+  if (!p || p === 5)
     out =
-      "<h2 class=brand>Aprende inglés con Iván</h2><article><h2>" +
+      '<h2 class="brand">Aprende inglés con Iván</h2><h2>' +
+      t("Plan de hoy", "Today’s plan") +
+      "</h2>" +
+      practiceReserve();
+  if ((!p || p === 5) && !plan.ids.length) {
+    out +=
+      "<article><h2>" +
       t("Sin actividades disponibles", "No activities available") +
       "</h2><p>" +
       t(
@@ -98,10 +103,7 @@ function show(p = page) {
       "</article>";
   } else if (!p || p == 5) {
     let done = !!plan.end;
-    out =
-      '<h2 class="brand">Aprende inglés con Iván</h2><h2>' +
-      t("Plan de hoy", "Today’s plan") +
-      "</h2>" +
+    out +=
       interestInvitation() +
       '<article class="hero"><img src="guide.png" alt=""><small>' +
       (plan.level || "B2") +
@@ -147,8 +149,7 @@ function show(p = page) {
             "go",
           )) +
       "</article>" +
-      mixSummary() +
-      planPrompt();
+      mixSummary();
   }
   if (p === 0 || p === 5)
     out +=

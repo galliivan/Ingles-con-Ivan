@@ -166,6 +166,15 @@ function chooseMix(pool, memory, limit, ratio) {
   }
   return picks;
 }
+function reserveSize(pool, plannedPrompts) {
+  return new Set(
+    pool
+      .filter(
+        (row) => row.stage === "available" && !plannedPrompts.has(row.prompt),
+      )
+      .map((row) => row.prompt),
+  ).size;
+}
 function makePlan(state, date) {
   const level = state.preferences?.level || "B2",
     duration = state.preferences?.duration || 30;
@@ -231,11 +240,7 @@ function makePlan(state, date) {
     ids: picks.map((x) => x.id),
     kinds: picks.map((x) => x.kind),
     minutes: Math.min(duration, Math.ceil(cost * 2 + notes.length * 2.5)),
-    reserve: new Set(
-      pool
-        .filter((x) => x.stage === "available" && !selected.has(x.prompt))
-        .map((x) => x.prompt),
-    ).size,
+    reserve: reserveSize(pool, selected),
     n: 0,
     started: false,
   };
@@ -407,36 +412,59 @@ function planTitle() {
     ? "Results and processes"
     : label(catalog[level][0].title);
 }
-function planPrompt() {
-  if (!plan.version || plan.level !== "B2") return "";
-  const reserve = dailyPool(d, plan.level, today()).filter(
-    (a) => a.stage === "available" && !plan.ids.includes(a.id),
-  ).length;
-  if (reserve > 14) return "";
-  const message =
-    reserve === 0
-      ? t(
-          "Sin actividades nuevas en reserva. Podés repasar o importar más.",
-          "No new activities in reserve. Review or import more.",
-        )
-      : reserve <= 7
+function practiceReserve() {
+  const level = plan.level || "B2";
+  const pool = dailyPool(d, level, today());
+  const plannedIds = new Set(plan.ids);
+  const plannedPrompts = new Set(
+    pool.filter((row) => plannedIds.has(row.id)).map((row) => row.prompt),
+  );
+  const reserve = reserveSize(pool, plannedPrompts);
+  const low = reserve <= 7 && level === "B2";
+  const explanation =
+    level === "B2"
+      ? low
         ? t(
-            "Quedan pocas actividades nuevas. Podés importar más.",
-            "Only a few new activities remain. You can import more.",
+            "Podés usar Intercambio IA para preparar más ejercicios.",
+            "Use AI exchange to prepare more exercises.",
           )
         : t(
-            "Podés preparar material para los próximos días.",
-            "You can prepare material for upcoming days.",
-          );
+            "Si querés ejercicios sobre otro tema, podés prepararlos en Intercambio IA.",
+            "If you want exercises on another topic, you can prepare them in AI exchange.",
+          )
+      : t(
+          "Podés seguir practicando las lecciones del piloto en Curso. Los ejercicios de Intercambio IA se agregan a B2.",
+          "You can keep practising the pilot lessons in Course. AI exchange adds exercises to B2.",
+        );
+  const action =
+    level === "B2"
+      ? btn(t("Ir a Intercambio IA", "Go to AI exchange"), "show(2)")
+      : btn(
+          t("Ver práctica del nivel", "See practice for this level"),
+          "openUnit('" + level + ".M01.U01')",
+        );
   return (
-    "<details><summary>" +
+    '<details class="practice-reserve"><summary><span>' +
     t("Reserva de práctica", "Practice reserve") +
-    " · " +
+    (low
+      ? '<small class="reserve-tip">' +
+        t("Podés sumar más con Intercambio IA", "Add more with AI exchange") +
+        "</small>"
+      : "") +
+    '</span><span class="reserve-count' +
+    (low ? " low" : "") +
+    '">' +
     reserve +
-    "</summary><p>" +
-    message +
+    (reserve === 1 ? t(" nuevo", " new") : t(" nuevos", " new")) +
+    "</span></summary><p>" +
+    t(
+      "Ejercicios nuevos que quedan fuera del plan de hoy.",
+      "New exercises beyond those in today’s plan.",
+    ) +
+    "</p><p>" +
+    explanation +
     "</p>" +
-    btn(t("Preparar pedido", "Prepare request"), "show(2)") +
+    action +
     "</details>"
   );
 }

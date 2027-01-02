@@ -1,4 +1,4 @@
-const version = "ee61980ba9a5c5e09bda676ecb8a772913599da7993e43f06a56fe93c604d9ea";
+const version = "3d74ca7f0e0fa0f3371d085dbb526224de4096e4578de75150b4e578a08cffbb";
 const files = [
   [
     "activities.js",
@@ -6,7 +6,7 @@ const files = [
   ],
   [
     "app.js",
-    "sha256-qrBwMp0ecjrh2UXjv/w0KrCxKySUAVH8KayZJlIIM4c="
+    "sha256-vEYPtiH+cHZ6xkW418Y4moDeVMXrqEIi9rmiXxp+Bag="
   ],
   [
     "catalog.js",
@@ -82,7 +82,7 @@ const files = [
   ],
   [
     "planner.js",
-    "sha256-kdvW1gtD+zy/cdcsaIyag0Hu92MwdcQ+L7ZSA/hFZlU="
+    "sha256-8rzfmENudWvDxATUC7TGGqOAMN5Pt3aVm0G459PbzOI="
   ],
   [
     "practice.js",
@@ -130,7 +130,7 @@ const files = [
   ],
   [
     "retro.css",
-    "sha256-QV7ARch4HH/rgbrhedZCEvYe2LDQDksgpf7044YfBcM="
+    "sha256-M2Ddy4hy/m1CsmnNqnrLbeyToUmczJaIxyc5aJQCzv4="
   ],
   [
     "review-bank.js",
